@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>تم الاختراق!</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      color: #00ff00;
+      font-family: monospace;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    h1 {
+      font-size: 50px;
+      color: red;
+      margin-top: 50px;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    #typing {
+      margin-top: 30px;
+      font-size: 20px;
+      color: #00ff00;
+      white-space: pre-wrap;
+    }
+
+    .hidden {
+      display: none;
+      margin-top: 40px;
+      font-size: 24px;
+      color: lime;
+    }
+
+    button {
+      margin-top: 40px;
+      padding: 10px 20px;
+      font-size: 18px;
+      cursor: pointer;
+      border-radius: 10px;
+      border: none;
+      background: red;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="matrix"></canvas>
+  <audio id="alarm" autoplay>
+    <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3" type="audio/mpeg">
+  </audio>
+
+  <h1>⚠️ تم اختراق جهازك ⚠️</h1>
+  <div id="typing"></div>
+
+  <div class="hidden" id="safeMessage">
+    ✅ لا تقلق، هذه مجرد محاكاة تعليمية للأمن السيبراني.<br>
+    📚 الهدف: التوعية بخطورة الروابط المشبوهة.
+  </div>
+
+  <button onclick="reveal()">اضغط لمعرفة الحقيقة</button>
+
+  <script>
+    // تأثير الكتابة
+    const text = "جاري الوصول إلى الملفات...\nتحميل البيانات...\nزرع فيروس وهمي...\nتم الاستيلاء على الجهاز!";
+    let i = 0;
+    function typingEffect() {
+      if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typingEffect, 100);
+      }
+    }
+    typingEffect();
+
+    // إظهار الرسالة الآمنة
+    function reveal() {
+      document.getElementById('safeMessage').style.display = 'block';
+    }
+
+    // خلفية Matrix
+    const canvas = document.getElementById("matrix");
+    const ctx = canvas.getContext("2d");
+    canvas.height = window.innerHeight;
+    canvas.width = window.innerWidth;
+
+    const letters = "01";
+    const fontSize = 14;
+    const columns = canvas.width / fontSize;
+    const drops = [];
+
+    for (let x = 0; x < columns; x++) drops[x] = 1;
+
+    function draw() {
+      ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#0F0";
+      ctx.font = fontSize + "px monospace";
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = letters.charAt(Math.floor(Math.random() * letters.length));
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975)
+          drops[i] = 0;
+
+        drops[i]++;
+      }
+    }
+
+    setInterval(draw, 50);
+  </script>
+</body>
+</html>
+
